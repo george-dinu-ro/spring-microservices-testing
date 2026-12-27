@@ -3,15 +3,35 @@ services:
     image: mysql:8.4
     container_name: mysql-service
     environment:
-      MYSQL_DATABASE: spring_db
-      MYSQL_USER: spring_user
-      MYSQL_PASSWORD: spring_pass
-      MYSQL_ROOT_PASSWORD: root_pass
+      MYSQL_DATABASE: ${MYSQL_DB}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASS}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASS}
     ports:
-      - "3306:3306"
+      - "${MYSQL_PORT}:3306"
     volumes:
       - mysql_data:/var/lib/mysql
       - ./init/:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost", "-u${MYSQL_USER}", "-p${MYSQL_PASS}" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+  coupon-service:
+    build:
+      context: .
+      dockerfile: coupon-service/Dockerfile
+    container_name: coupon-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-service:${MYSQL_PORT}/${MYSQL_DB}
+      SPRING_DATASOURCE_USERNAME: ${MYSQL_USER}
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASS}
+    ports:
+      - "${COUPON_SERVICE_PORT}:8080"
+    depends_on:
+      mysql-service:
+        condition: service_healthy
 
 volumes:
   mysql_data:
