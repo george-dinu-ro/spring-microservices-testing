@@ -24,4 +24,7 @@ public class Product {
 
     private BigDecimal price;
 
+    @Transient
+    private String couponCode;
+
 }

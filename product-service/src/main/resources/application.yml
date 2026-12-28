@@ -1,3 +1,7 @@
 spring:
   application:
     name: product-service
+
+coupon:
+  service:
+    url: "http://coupon-service"

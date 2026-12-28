@@ -41,6 +41,8 @@ services:
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql-service:${MYSQL_PORT}/${MYSQL_DB}
       SPRING_DATASOURCE_USERNAME: ${MYSQL_USER}
       SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASS}
+    env_file:
+      - .env
     ports:
       - "${PRODUCT_SERVICE_PORT}:8080"
     depends_on:
