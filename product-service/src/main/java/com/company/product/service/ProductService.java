@@ -22,7 +22,7 @@ public class ProductService {
     public Product create(Product product) {
         var coupon = getCoupon(product);
 
-        if (Objects.nonNull(coupon) && Objects.nonNull(coupon.getCode())) {
+        if (Objects.nonNull(coupon) && Objects.nonNull(coupon.getDiscount())) {
             product.setPrice(product.getPrice().subtract(coupon.getDiscount()));
         }
 
